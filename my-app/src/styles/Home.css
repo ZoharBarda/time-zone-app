@@ -1,0 +1,166 @@
+.home-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 40px 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  transition: background 0.3s ease;
+}
+
+[data-theme="dark"] .home-container {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+}
+
+.header {
+  text-align: center;
+  color: white;
+  margin-bottom: 50px;
+  animation: slideDown 0.6s ease-out;
+}
+
+.header h1 {
+  font-size: 3em;
+  margin: 0;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.header p {
+  font-size: 1.2em;
+  margin-top: 10px;
+  opacity: 0.9;
+}
+
+.cities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.city-card {
+  background: var(--card-bg);
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 10px 30px var(--card-shadow);
+  transition: all 0.3s ease;
+  direction: rtl;
+  cursor: pointer;
+  color: var(--text-primary);
+}
+
+.city-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px var(--card-shadow);
+}
+
+.city-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.day-night-emoji {
+  font-size: 2.5em;
+}
+
+.city-card h2 {
+  font-size: 1.8em;
+  color: var(--text-primary);
+  margin: 0 0 20px 0;
+}
+
+.city-info {
+  margin: 20px 0;
+  padding: 15px;
+  background: var(--bg-secondary);
+  border-radius: 10px;
+  transition: background 0.3s ease;
+}
+
+.city-info p {
+  margin: 10px 0;
+  color: var(--text-primary);
+  font-size: 0.95em;
+}
+
+.time {
+  font-size: 1.8em !important;
+  font-weight: bold;
+  color: #667eea !important;
+}
+
+.timezone {
+  font-size: 0.95em !important;
+  color: #666 !important;
+}
+
+.offset {
+  font-size: 0.9em !important;
+  color: #888 !important;
+}
+
+.details-btn {
+  width: 100%;
+  padding: 12px 20px;
+  margin-top: 15px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.details-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.details-btn:active {
+  transform: scale(0.98);
+}
+
+.loading,
+.error {
+  text-align: center;
+  font-size: 1.3em;
+  color: white;
+  padding: 40px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 15px;
+  max-width: 500px;
+  margin: 50px auto;
+}
+
+.error {
+  background: rgba(220, 53, 69, 0.3);
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .header h1 {
+    font-size: 2em;
+  }
+
+  .cities-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .city-card {
+    padding: 20px;
+  }
+}
